@@ -1,5 +1,5 @@
 const prefix='starlit-night-'+self.registration.scope+'-'
-const cacheID=prefix+'563cca72dc8912c5'
+const cacheID=prefix+'8e100a91272b13c4'
 const assets=["index.html","app.js","scene.css","script.woff2","letter.woff2","still-0.webp","still-1.webp","still-2.webp","still-3.webp","still-4.webp","still-5.webp","thumb-0.webp","thumb-1.webp","thumb-2.webp","thumb-3.webp","thumb-4.webp","thumb-5.webp"]
 self.oninstall=e=>e.waitUntil((async()=>{
   const cache=await caches.open(cacheID)
