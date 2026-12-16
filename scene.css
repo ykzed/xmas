@@ -335,6 +335,50 @@ input {
   box-shadow: inset 0 0 0 1px #e6c18488;
   color: var(--gold);
 }
+#tracks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: .7em;
+}
+#tracks button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  text-align: left;
+  padding: .85em 1.1em;
+  gap: .28em;
+  background: #ffffff08;
+  border: 1px solid var(--wire);
+}
+#tracks small {
+  grid-column: 1;
+  font: italic .9em Georgia,serif;
+  opacity: .68;
+  white-space: normal;
+}
+#tracks button.active {
+  border-color: var(--gold);
+  background: linear-gradient(108deg,#efcb8926,#efcb8908);
+}
+#tracks .active::after {
+  content: '✓';
+  grid-area: 1/2/3;
+  color: var(--gold);
+}
+.mix {
+  display:flex;
+  align-items:center;
+  gap:1em;
+  margin-top:1em;
+}
+#soundSwitch {background:#ead3a91c;color:var(--gold)}
+#volume {flex:1;min-width:0;padding:0;margin:0;accent-color:var(--gold);touch-action:pan-y}
+#level {width:3em;text-align:right;color:var(--gold)}
+@media(max-width:600px) {
+  #tracks button {padding:.75em .6em}
+  #tabs {gap:.1em}
+  #tabs button {padding:0 .55em}
+  .mix {gap:.5em}
+}
 @media (max-height: 550px) {
   #panel {
     max-height: 97%;

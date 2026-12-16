@@ -38,6 +38,7 @@
       <button data-tab="scenes" role="tab">梦境</button>
       <button data-tab="words" role="tab">祝福</button>
       <button data-tab="view" role="tab">画面</button>
+      <button data-tab="sound" role="tab">音乐</button>
     </div>
     <button id="done" type="button" data-icon="close" aria-label="关闭设置"></button>
   </header>
@@ -58,6 +59,15 @@
       <button type="submit" id="saveWords" class="primary">点亮祝福</button>
     </div>
   </form>
+  <div id="sound" role="tabpanel" hidden>
+    <div id="tracks"></div>
+    <div class="mix">
+      <button id="soundSwitch" data-icon="music">静音</button>
+      <label for="volume">音量</label>
+      <input id="volume" type="range" min="0" max="100" value="80">
+      <output id="level" for="volume"></output>
+    </div>
+  </div>
   <div id="view" role="tabpanel" hidden>
     <div class="row"><span>画质</span><div id="preset" class="switches"></div></div>
     <p id="resolution"></p>
