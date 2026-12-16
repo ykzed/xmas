@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030606">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>星河之夜 · Merry Christmas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="stage" aria-label="互动圣诞树">
+  <canvas id="space" aria-hidden="true"></canvas>
+  <canvas id="letters" aria-hidden="true"></canvas>
+</main>
+<div id="notice" role="status" aria-live="polite"></div>
+<button id="skip" hidden>跳过开场 <span>›</span></button>
+<nav id="bar" aria-label="观赏工具" hidden>
+  <button id="prev" title="上一幕" aria-label="上一幕" data-icon="prev"></button>
+  <button id="themes" data-icon="spark">翡翠星河</button>
+  <button id="next" title="下一幕" aria-label="下一幕" data-icon="next"></button>
+  <i></i>
+  <button id="pause" data-icon="pause">定格</button>
+  <button id="layout" data-icon="frame">拍照</button>
+  <button id="clean" data-icon="clean">纯净</button>
+  <button id="music" data-icon="music">音乐</button>
+  <button id="screen" data-icon="expand">全屏</button>
+  <button id="menu" data-icon="options">设置</button>
+  <button id="hide" aria-label="收起" data-icon="close"></button>
+</nav>
+<div id="overlay" hidden>
+<section id="panel" role="dialog" aria-modal="true" aria-label="圣诞树设置">
+  <header>
+    <div id="tabs" role="tablist" aria-label="设置分类">
+      <button data-tab="scenes" role="tab">梦境</button>
+      <button data-tab="words" role="tab">祝福</button>
+      <button data-tab="view" role="tab">画面</button>
+    </div>
+    <button id="done" type="button" data-icon="close" aria-label="关闭设置"></button>
+  </header>
+  <div id="scenes" role="tabpanel">
+    <div id="gallery"></div>
+    <div class="effects">
+      <button id="replay" data-icon="replay">重播开场</button>
+      <button id="nebula" data-icon="stars">星云</button>
+      <button id="heart" data-icon="heart">心愿</button>
+      <button id="fire" data-icon="spark">烟花</button>
+    </div>
+  </div>
+  <form id="words" role="tabpanel" hidden autocomplete="off">
+    <label>写给<input name="recipient" maxlength="12" placeholder="留空可隐藏称呼"></label>
+    <label>祝福语<input name="message" maxlength="32" placeholder="留空使用当前主题的祝福"></label>
+    <div class="actions">
+      <button type="button" id="resetWords">恢复默认</button>
+      <button type="submit" id="saveWords" class="primary">点亮祝福</button>
+    </div>
+  </form>
+  <div id="view" role="tabpanel" hidden>
+    <div class="row"><span>画质</span><div id="preset" class="switches"></div></div>
+    <p id="resolution"></p>
+    <div class="row"><span>轮播</span><div id="interval" class="switches"></div></div>
+    <div class="options">
+      <button id="night" data-icon="moon">夜间</button>
+      <button id="swap" data-icon="swap">拍照换边</button>
+      <button id="reset" data-icon="reset">视角复位</button>
+      <button id="intro" data-icon="film">开场动画</button>
+      <button id="download" data-icon="save">保存 4K</button>
+    </div>
+  </div>
+  <footer id="hint">拖动树身旋转，双指缩放。轻点树身散开，长按变心形，点树顶放烟花。</footer>
+</section>
+</div>
+<noscript>请启用 JavaScript 后重新打开。</noscript>
+<script src="app.js"></script>
+</body>
+</html>
